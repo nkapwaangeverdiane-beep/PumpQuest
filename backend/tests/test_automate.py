@@ -1,16 +1,17 @@
 from app.automate import AFD
 
+
 def afd_pair_de_a():
     return AFD(
-        etats={"p", "i"},
+        etats={"q0", "q1"}, # q0= pair, q1= impair
         alphabet={"a", "b"},
-        initiale="p",
-        finaux={"p"},
+        initiale="q0",
+        finaux={"q0"},
         transitions={
-            ("p", "a"): "i",
-            ("p", "b"): "p",
-            ("i", "a"): "p",
-            ("i", "b"): "i",
+            ("q0", "a"): "q1",
+            ("q0", "b"): "q0",
+            ("q1", "a"): "q0",
+            ("q1", "b"): "q1",
         },
     )
     
@@ -23,7 +24,7 @@ def test_accepte():
     assert not afd.accepte("bab")
     
 def test_est_complet():
-    partiel= AFD ({"p"}, {"a", "b"}, "p", {"p"}, {("p", "a"): "p"})
+    partiel= AFD ({"q0", "q1"}, {"a", "b"}, "q0", {"q0"}, {("q0", "a"): "q1", ("q0", "b"): "q0", ("q1", "a"): "q0", ("q1", "b"): "q1"})
     assert not partiel.est_complet()
     complet= partiel.completer()
     assert complet.est_complet()

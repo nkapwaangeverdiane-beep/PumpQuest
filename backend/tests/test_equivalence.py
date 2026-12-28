@@ -1,18 +1,20 @@
 from app.automate import AFD
-from app.equivalence import contre_exemple, sont_equivalents
+from app.equivalence import contre_exemple, sont_equivalents  # noqa: F401
+
 from tests.test_automate import afd_pair_de_a
+
 
 def afd_pair_de_a_gros():
     return AFD(
-        etats={"p", "i", "j"},
+        etats={"q0", "q1", "q2", "q3"}, # q0= pair, q1= impair, q2= pair avec un a de plus, q3= impair avec un a de plus
         alphabet={"a", "b"},
-        initiale="p",
-        finaux={"p", "p2"},
+        initiale="q0",
+        finaux={"q0", "q2"},
         transitions={
-            ("p", "a"): "i", ("p", "b"): "p2",
-            ("p2", "a"): "i", ("p2", "b"): "p",
-            ("i", "a"): "p", ("i", "b"): "i2",
-            ("i2", "a"): "p", ("i2", "b"): "i",
+            ("q0", "a"): "q1", ("q0", "b"): "q2",
+            ("q2", "a"): "q1", ("q2", "b"): "q0",
+            ("q1", "a"): "q0", ("q1", "b"): "q3",
+            ("q3", "a"): "q0", ("q3", "b"): "q1",
         },
     )
     

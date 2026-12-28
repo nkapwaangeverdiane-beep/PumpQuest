@@ -6,6 +6,16 @@ class AFD:
         self.finaux = set(finaux)
         self.transitions = dict(transitions)
         
+        if self.initiale not in self.etats:
+            raise ValueError("état initial inconnu")
+        if not self.finaux <= self.etats:
+            raise ValueError("états finaux inconnus")
+        for (depart, lettre), arrivee in self.transitions.items():
+            if depart not in self.etats or arrivee not in self.etats:
+                raise ValueError("flèche avec un état inconnu")
+            if lettre not in self.alphabet:
+                raise ValueError(f"lettre interdite: {lettre}")
+        
     def accepte(self, mot):
         etat= self.initiale
         for lettre in mot:
@@ -30,3 +40,11 @@ class AFD:
             for a in self.alphabet:
                 trans.setdefault((e, a), puits)
         return AFD(etats, self.alphabet, self.initiale, self.finaux, trans)
+    
+def depuis_json(d):
+    transitions= {}
+    for depart, lettre, arrivee in d["transitions"]:
+        if (depart, lettre) in transitions:
+            raise ValueError(f"deux flèches {lettre} depuis {depart}")
+        transitions[(depart, lettre)] = arrivee
+    return AFD(d["etats"], ["a", "b"], d["initiale"], d["finaux"], transitions)

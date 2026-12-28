@@ -1,6 +1,7 @@
 from collections import deque
 
-from app.automate import AFD 
+from app.automate import AFD
+
 
 def contre_exemple(afd1, afd2):
     """Renvoie le plus court mot accepté  par un seul ou NOn s'ils reconnaissent le même languege"""
