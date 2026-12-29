@@ -41,10 +41,10 @@ class AFD:
                 trans.setdefault((e, a), puits)
         return AFD(etats, self.alphabet, self.initiale, self.finaux, trans)
     
-def depuis_json(d):
+def depuis_json(d, alphabet):
     transitions= {}
     for depart, lettre, arrivee in d["transitions"]:
         if (depart, lettre) in transitions:
             raise ValueError(f"deux flèches {lettre} depuis {depart}")
         transitions[(depart, lettre)] = arrivee
-    return AFD(d["etats"], ["a", "b"], d["initiale"], d["finaux"], transitions)
+    return AFD(d["etats"], alphabet, d["initial"], d["finaux"], transitions)

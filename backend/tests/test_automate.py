@@ -24,7 +24,7 @@ def test_accepte():
     assert not afd.accepte("bab")
     
 def test_est_complet():
-    partiel= AFD ({"q0", "q1"}, {"a", "b"}, "q0", {"q0"}, {("q0", "a"): "q1", ("q0", "b"): "q0", ("q1", "a"): "q0", ("q1", "b"): "q1"})
+    partiel= AFD ({"q0"}, {"a", "b"}, "q0", {"q0"}, {("q0", "a"): "q0"})
     assert not partiel.est_complet()
     complet= partiel.completer()
     assert complet.est_complet()
