@@ -9,13 +9,22 @@ from kivy.core.window import Window
 from kivy.metrics import dp
 from kivy.graphics import Color, Rectangle
 
-Window.size = (1100, 700)
+Window.size = (390, 844)
 Window.clearcolor = (0.025, 0.035, 0.09, 1)
 VERT = (0.72, 1, 0.48, 1)
 VIOLET = (0.42, 0.22, 0.68, 1)
 BLEU = (0.04, 0.09, 0.23, 1)
 BLANC = (1, 1, 1, 1)
 GRIS = (0.75, 0.78, 0.85, 1)
+
+
+def ajouter_fond(ecran, couleur=(0.04, 0.06, 0.18, 1)):
+    with ecran.canvas.before:
+        Color(*couleur)
+        ecran.fond = Rectangle(pos=ecran.pos,
+                               size=ecran.size)
+    ecran.bind(pos=lambda instance, value: setattr(ecran.fond, "pos", value),
+               size=lambda instance, value: setattr(ecran.fond, "size", value))
 
 
 def creer_titre(texte, taille=32):
@@ -62,6 +71,18 @@ def creer_bouton(texte, fonction=None, couleur=VIOLET,
     return bouton
 
 
+def ajouter_logo(ecran):
+    with ecran.canvas.before:
+        Color(1, 1, 1, 0.25)
+        ecran.logo_fond = Rectangle(source="ressources/images/logo.jpeg",
+                                    pos=ecran.pos,
+                                    size=ecran.size)
+    ecran.bind(pos=lambda instance, valeur:
+               setattr(ecran.logo_fond, "pos", valeur),
+               size=lambda instance, valeur:
+               setattr(ecran.logo_fond, "size", valeur))
+
+
 def creer_barre_retour(ecran, destination):
 
     barre = BoxLayout(
@@ -86,6 +107,7 @@ class Accueil(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_logo(self)
 
         page = FloatLayout()
         titre = Label(
@@ -120,6 +142,7 @@ class Identification(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_logo(self)
 
         page = BoxLayout(
             orientation="vertical",
@@ -172,6 +195,7 @@ class MenuPrincipal(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_fond(self, (0.03, 0.05, 0.18, 1))
 
         page = BoxLayout(
             orientation="vertical",
@@ -223,6 +247,7 @@ class ChoixModule(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_fond(self, (0.08, 0.04, 0.24, 1))
 
         page = BoxLayout(
             orientation="vertical",
@@ -276,6 +301,7 @@ class Module1(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_fond(self, (0.03, 0.07, 0.20, 1))
         page = BoxLayout(
             orientation="vertical",
             padding=dp(25),
@@ -344,6 +370,7 @@ class Module2(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_fond(self, (0.13, 0.04, 0.20, 1))
         self.mode = "Local"
         self.joueur = 1
 
@@ -463,6 +490,7 @@ class JeuModule2(Screen):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        ajouter_fond(self, (0.02, 0.06, 0.15, 1))
         page = BoxLayout(
             orientation="vertical",
             padding=dp(25),
